@@ -955,6 +955,15 @@ body.nav-open .anthem { display: none; }
 })();
 
 /* ---------- data: one entry per teacher → years → segments (marathons) ---------- */
+/* an exam-review video from a teacher's channel, shown with the year's models (thumbnail: ex_<youtube id>.webp).
+   kind sets the chips and the default single station; a premiere's length may still read "عرض أول". */
+const EX_KIND = {
+  model: [["الاختبار الأول", "نموذج مقترح", "حل مفصّل"], "النموذج مع الحل المفصّل"],
+  review: [["الفصل الأول", "مراجعة شاملة", "حل مفصّل"], "المراجعة كاملة"],
+  writing: [["الوضعية الإدماجية", "تدريب على الكتابة", "نصائح منهجية"], "التدريب كاملًا"],
+};
+const EX = (id, bib, title, youtube, duration, kind, lessons) => ({ id, bib, title, youtube, duration, thumb: `ex_${youtube}.webp`,
+  topics: EX_KIND[kind][0], lessons: lessons || [[EX_KIND[kind][1], "0:00"]] });
 const DATA = {
   teachers: [
     { id: "salim", name: "الأستاذ سليم مختارة", subject: "رياضيات", photo: "t_salim.webp", online: "o_salim.webp",
@@ -1033,13 +1042,22 @@ const DATA = {
         instagram: "https://www.instagram.com/hamiani_physique/" },
       support: { mid: [1, 2, 3, 4], sec: [1] },
       years: [
+        { id: "1as", label: "الأولى ثانوي", short: "1ث", segments: [], exams: [
+          EX("r1", "م1", "مراجعة تحضيرًا للفرض والاختبار الأول (جذع مشترك علوم وتكنولوجيا)", "9wYJoqc7KJ8", "44:32", "review"),
+          EX("r2", "م2", "مراجعة الاختبار الأول: الوحدتان 1 و2 كاملتان مع الحل", "EwVTMghdkek", "عرض أول", "review",
+            [["التمرين الأول: الجدول الدوري وتمثيل لويس", "1:00"], ["التمرين الثاني: تمثيل لويس ونموذج جيليسبي", "20:38"], ["التمرين الثالث: التصوير المتعاقب والسرعة والقوة", "35:26"]]) ] },
         { id: "4am", label: "الرابعة متوسط", short: "4م", segments: [
           { id: "1", title: "الظواهر الكهربائية", thumb: "phys4am.webp", duration: "1:51:16", youtube: "XkuMIUT49Wg",
             topics: ["التكهرب", "التحريض الكهرومغناطيسي", "الأمن الكهربائي"],
             lessons: [
               ["النموذج المبسط للذرة والشحنة الكهربائية", "0:32"], ["تفسير ظاهرة التكهرب: التكهرب بالدلك", "30:06"],
               ["تفسير ظاهرة التكهرب: التكهرب باللمس", "39:59"], ["النواقل والعوازل", "48:21"], ["ظاهرة التحريض الكهرومغناطيسي", "59:02"],
-              ["خصائص التوتر الكهربائي المتناوب", "1:11:00"], ["الأمن الكهربائي", "1:33:25"] ] }, { id: "2", soon: true }, { id: "3", soon: true } ] },
+              ["خصائص التوتر الكهربائي المتناوب", "1:11:00"], ["الأمن الكهربائي", "1:33:25"] ] }, { id: "2", soon: true }, { id: "3", soon: true } ], exams: [
+          EX("r1", "م1", "نموذج مقترح للفرض والاختبار الأول (النموذج 1)", "nK_EOnUAswE", "49:45", "model"),
+          EX("r2", "م2", "مراجعة الفرض الأول: 5 نماذج مقترحة مع الحل", "fPbxbB3Aw9E", "2:20:54", "review"),
+          EX("r3", "م3", "نموذج مقترح للاختبار الأول مع الحل", "xUWGwsgy5Ik", "1:07:09", "model",
+            [["التمرين الأول: التكهرب والكاشف الكهربائي", "1:24"], ["التمرين الثاني: التحريض الكهرومغناطيسي", "23:47"], ["الوضعية الإدماجية: الأمن الكهربائي", "40:26"]]),
+          EX("r4", "م4", "ثلاثة نماذج مقترحة للاختبار الأول", "HV8lTftTU8s", "2:02:10", "model") ] },
         { id: "3am", label: "الثالثة متوسط", short: "3م", segments: [
           { id: "1", title: "المادة وتحولاتها", thumb: "phys3am.webp", duration: "1:47:53", youtube: null,
             topics: ["الجملة الكيميائية", "الاحتراق", "موازنة المعادلات"],
@@ -1047,14 +1065,23 @@ const DATA = {
               ["الفرد الكيميائي والنوع الكيميائي والجملة الكيميائية", "0:26"], ["المادة وتحولاتها", "23:50"],
               ["الاحتراق التام وغير التام لفحم هيدروجيني (1)", "33:05"], ["الاحتراق التام وغير التام لفحم هيدروجيني (2)", "43:33"],
               ["موازنة معادلة التفاعل الكيميائي (1)", "53:18"], ["موازنة معادلة التفاعل الكيميائي (2)", "1:10:37"],
-              ["العوامل المؤثرة في التفاعل الكيميائي", "1:34:33"] ] }, { id: "2", soon: true }, { id: "3", soon: true } ] },
+              ["العوامل المؤثرة في التفاعل الكيميائي", "1:34:33"] ] }, { id: "2", soon: true }, { id: "3", soon: true } ], exams: [
+          EX("r1", "م1", "نموذج مقترح للفرض والاختبار الأول (النموذج 1)", "0L1IGazmegg", "34:56", "model"),
+          EX("r2", "م2", "نموذج مقترح للفرض والاختبار الأول (النموذج 2)", "sOcoL438a-M", "37:35", "model"),
+          EX("r3", "م3", "نموذج مقترح للاختبار الأول مع الحل", "hQoYtVsn0t0", "38:21", "model") ] },
         { id: "2am", label: "الثانية متوسط", short: "2م", segments: [], exams: [
+          EX("r1", "م1", "نموذج مقترح شامل للفرض والاختبار الأول (النموذج 1)", "e-NjuPpTYzM", "17:43", "model"),
           { id: "f1", bib: "ف1", title: "مراجعة الفرض الأول: نموذجان مقترحان مع الحل", thumb: "exam_phys2am_f1.webp", duration: "40:49", youtube: "_3TTDH_7De8",
             topics: ["الفرض الأول", "نموذجان مقترحان", "حل مفصّل"],
             lessons: [ ["النموذجان المقترحان مع الحل المفصّل", "0:00"] ],
             files: [
               { kind: "topic", title: "النموذج الأول: الفرض الأول في الفيزياء", url: "hamiani-2am-f1-model1.pdf", preview: "pdf_hamiani-2am-f1-model1.webp", pages: 3, size: "1.9 MB" },
-              { kind: "solution", title: "النموذج الثاني مع الحل النموذجي", url: "hamiani-2am-f1-model2-solution.pdf", preview: "pdf_hamiani-2am-f1-model2.webp", pages: 5, size: "1.7 MB" } ] } ] } ] },
+              { kind: "solution", title: "النموذج الثاني مع الحل النموذجي", url: "hamiani-2am-f1-model2-solution.pdf", preview: "pdf_hamiani-2am-f1-model2.webp", pages: 5, size: "1.7 MB" } ] },
+          EX("r2", "م2", "نموذج مقترح للاختبار الأول مع الموضوع والحل", "A1xchO7lm6A", "27:27", "model") ] },
+        { id: "1am", label: "الأولى متوسط", short: "1م", segments: [], exams: [
+          EX("r1", "م1", "نموذج مقترح للفرض الأول مع الحل المفصّل", "m4YtuWk4aEI", "16:38", "model"),
+          EX("r2", "م2", "مراجعة الفصل الأول: 3 نماذج مقترحة مع الحل", "JHoPW7SfGHA", "45:45", "review"),
+          EX("r3", "م3", "نموذج مقترح لاختبار الفصل الأول مع التصحيح المفصّل", "kIB0zbQGRmk", "32:41", "model") ] } ] },
     { id: "ouargli", name: "الأستاذ أسامة الورقلي", subject: "لغة عربية", photo: "t_ouargli.webp", online: "o_ouargli.webp",
       anthem: { src: "ouargli_anthem.mp3", name: "أنشودة «أستاذنا أسامة»" }, years: [
         { id: "4am", label: "الرابعة متوسط", short: "4م", segments: [
@@ -1062,12 +1089,29 @@ const DATA = {
             topics: ["البدل", "عطف النسق", "العدد والمعدود"],
             lessons: [ ["البدل", "1:06"], ["عطف النسق", "25:17"], ["العدد والمعدود", "1:03:04"], ["الإحالة النصية", "1:40:44"] ] },
           { id: "2", soon: true }, { id: "3", soon: true } ], exams: [
+          EX("r1", "م1", "المراجعة الشاملة 1 تحضيرًا للفرض والاختبار الأول", "8B3SQP-omcY", "22:45", "review"),
+          EX("r2", "م2", "المراجعة 2 تحضيرًا للفرض والاختبار الأول", "9ortRPOHDJA", "34:19", "review"),
+          EX("r3", "م3", "المراجعة 3 تحضيرًا للفرض والاختبار الأول", "hYTmkiTo_zc", "38:08", "review"),
           { id: "f1", bib: "ف1", title: "مراجعات الفرض الأول: 3 نماذج مقترحة مع الحل", thumb: "exam_arabic4am_f1.webp", duration: "1:33:50", youtube: "NRzim7eB3sc",
             topics: ["الفرض الأول", "3 نماذج مقترحة", "حل مفصّل"],
             lessons: [ ["مراجعة شاملة للفرض الأول", "1:08"], ["نص «القراطيس الصغيرة»", "22:38"], ["نص «طفل متسكّع»", "55:38"] ],
             files: [
               { kind: "topic", title: "المراجعة 1: مراجعة شاملة للفرض الأول", url: "ouargli-4am-f1-review1.pdf", preview: "pdf_ouargli-4am-f1-review1.webp", pages: 4, size: "1.6 MB" },
-              { kind: "topic", title: "المراجعة 2: نص «القراطيس الصغيرة»", url: "ouargli-4am-f1-review2.pdf", preview: "pdf_ouargli-4am-f1-review2.webp", pages: 4, size: "1.6 MB" } ] } ] } ],
+              { kind: "topic", title: "المراجعة 2: نص «القراطيس الصغيرة»", url: "ouargli-4am-f1-review2.pdf", preview: "pdf_ouargli-4am-f1-review2.webp", pages: 4, size: "1.6 MB" } ] },
+          EX("r4", "م4", "تدرّب على كتابة الوضعية الإدماجية: الحل النهائي لمشكلها", "8u5PfYJ9_sE", "1:28:06", "writing",
+            [["نصائح حول تحضير الدروس", "0:00"], ["نصائح ذهبية حول الوضعية الإدماجية", "3:08"], ["تحليل التعليمة وتحديد المطلوب ورؤوس الأقلام", "23:54"], ["الشروع في كتابة الوضعية", "47:37"]]),
+          EX("r5", "م5", "مراجعة شاملة مع الوضعية الإدماجية تحضيرًا للاختبار الأول", "dhyC11VzNco", "عرض أول", "review") ] },
+        { id: "3am", label: "الثالثة متوسط", short: "3م", segments: [], exams: [
+          EX("r1", "م1", "مراجعة شاملة للفرض والاختبار الأول + وضعية إدماجية حول المخدرات", "EyezkNmXCkw", "34:41", "review"),
+          EX("r2", "م2", "المراجعة 2: مراجعة شعرية تحضيرًا للفرض والاختبار الأول", "qLJpVT1tDoQ", "32:30", "review") ] },
+        { id: "2am", label: "الثانية متوسط", short: "2م", segments: [], exams: [
+          EX("r1", "م1", "المراجعة 1 تحضيرًا للفرض والاختبار الأول", "7QekUGi7DsI", "17:49", "review"),
+          EX("r2", "م2", "مراجعة شاملة للاختبار الأول مع الوضعية الإدماجية (مقطع حب الوطن)", "WfBvKCq4t0g", "36:27", "review"),
+          EX("r3", "م3", "تدرّب على كتابة وضعية إدماجية توجيهية (مقطع الوطن)", "EWhyLe9QDhU", "54:39", "writing") ] },
+        { id: "1am", label: "الأولى متوسط", short: "1م", segments: [], exams: [
+          EX("r1", "م1", "المراجعة 1 للفرض والاختبار الأول", "5v__1g0e-64", "15:29", "review"),
+          EX("r2", "م2", "المراجعة 2 تحضيرًا للفرض والاختبار الأول", "HMQHzG-qfwc", "22:40", "review"),
+          EX("r3", "م3", "مراجعة شاملة للاختبار الأول مع الوضعية الإدماجية (مقطع حب الوطن)", "_t8mPiRWsfU", "29:21", "review") ] } ],
       social: { youtube: "https://www.youtube.com/@oussamalouergli", facebook: "https://www.facebook.com/oussamalouergli", instagram: "https://www.instagram.com/louerglioussama/" },
       support: { ad: "ad_ouargli.webp", mid: [1, 2, 3, 4], sec: [] } },
     { id: "faidi", name: "الأستاذ الفايدي", subject: "علوم طبيعية", photo: "t_faidi.webp", online: "o_faidi.webp", years: [],
@@ -1380,7 +1424,8 @@ function marathonsBlock(t, fixedYear) {
   const y = yearsK.find((x) => x.id === (fixedYear || st.y)) || yearsK[0];
   if (!y) return "";
   st.y = y.id;
-  const nEx = t.years.reduce((a, x) => a + examsOf(x).length, 0);
+  /* on a year's own page the badge counts that year's models only */
+  const nEx = fixedYear ? examsOf(t.years.find((x) => x.id === fixedYear) || {}).length : t.years.reduce((a, x) => a + examsOf(x).length, 0);
   const ktabs = has.lessons && has.exams ? `<div class="ktabs" role="tablist" aria-label="نوع الماراثون">
     <button class="ktab" type="button" role="tab" data-kind="lessons" aria-selected="${st.k === "lessons"}">${KIND_ICON.lessons}ماراثونات الدروس</button>
     <button class="ktab" type="button" role="tab" data-kind="exams" aria-selected="${st.k === "exams"}">${KIND_ICON.exams}النماذج المقترحة <i>${nEx}</i></button></div>` : "";
