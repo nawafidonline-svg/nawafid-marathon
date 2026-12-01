@@ -983,6 +983,20 @@ const DATA = {
         telegram: "https://t.me/salim_mokhtara" },
       support: { ad: "ad_salim.webp", mid: [1, 2, 3, 4], sec: [1] },
       years: [
+        { id: "1as", label: "الأولى ثانوي", short: "1ث", segments: [
+          { id: "1", title: "دروس الوحدة الأولى", thumb: "math1as_1.webp", duration: "5:41:09", youtube: "-BfiTy5USXQ",
+            topics: ["مجموعات الأعداد", "القوى والجذور", "الحصر والقيمة المطلقة"],
+            lessons: [
+              ["المجموعات الأساسية للأعداد N, Z, D, Q, R", "0:48"], ["تحويل الكتابة العشرية الدورية إلى كتابة كسرية", "30:03"],
+              ["الأعداد القابلة للإنشاء", "44:51"], ["إنشاء عدد أصم خطوة بخطوة", "54:46"],
+              ["مراجعة شاملة حول القوى والجذور التربيعية", "1:24:20"], ["الأعداد الأولية والتحليل إلى جداء عوامل أولية", "2:48:07"],
+              ["حساب PGCD وPPCM وتبسيط الجذور بالتحليل", "3:09:19"], ["الحصر من الصفر إلى التميز", "3:32:30"],
+              ["المجالات من الصفر", "4:18:05"], ["القيمة المطلقة من الصفر", "4:43:43"],
+              ["صيغة المجال، الحصر، المسافة والقيمة المطلقة", "5:05:09"], ["البرهان بفصل الحالات: معادلات ومتراجحات بالقيمة المطلقة", "5:17:57"] ] },
+          /* premiered 2026-12-01: the exact length was not known yet (the second chapter starts at 1:57:49) */
+          { id: "2", title: "عموميات على الدوال (دروس + تمارين)", thumb: "math1as_2.webp", duration: "أكثر من ساعتين", youtube: "EkNWAuyX5dI",
+            topics: ["الدوال", "التمثيل البياني", "جدول التغيرات"],
+            lessons: [ ["عموميات على الدوال من الألف إلى الياء", "0:46"], ["تمارين محلولة على الدوال: دستور، تمثيل بياني، جدول تغيرات", "1:57:49"] ] } ] },
         { id: "4am", label: "الرابعة متوسط", short: "4م", segments: [
           { id: "1", title: "دروس المقطع الأول", thumb: "math4am.webp", duration: "1:45:54", youtube: "A70BXsrhQc4",
             topics: ["PGCD", "الجذور التربيعية", "إنطاق المقام"],
@@ -994,7 +1008,11 @@ const DATA = {
           { id: "1", title: "دروس المقطع الأول", thumb: "math3am.webp", duration: "2:06:44", youtube: "sPlNM0Pkw3Q",
             topics: ["الأعداد النسبية", "الكسور", "الأعداد الناطقة"],
             lessons: [ ["جداء وقسمة الأعداد النسبية", "0:44"], ["مقلوب عدد غير معدوم وضرب وقسمة كسرين", "9:45"], ["مقارنة كسرين في جميع الحالات", "26:13"],
-              ["جمع وطرح كسرين", "48:06"], ["مفهوم العدد الناطق", "1:00:58"], ["ضرب وقسمة عددين ناطقين", "1:34:42"], ["مجموع وفرق عددين ناطقين", "1:48:28"] ] }, { id: "2", soon: true }, { id: "3", soon: true } ] },
+              ["جمع وطرح كسرين", "48:06"], ["مفهوم العدد الناطق", "1:00:58"], ["ضرب وقسمة عددين ناطقين", "1:34:42"], ["مجموع وفرق عددين ناطقين", "1:48:28"] ] },
+          { id: "2", title: "دروس المقطع الثاني", thumb: "math3am_2.webp", duration: "1:33:56", youtube: "cGVc8TNq_2Q",
+            topics: ["مستقيم المنتصفين", "تقايس المثلثات", "خاصية طالس"],
+            lessons: [ ["مستقيم المنتصفين: الخاصية والعكسية + تمرين", "0:35"], ["حالات تقايس مثلثين من الألف إلى الياء", "20:37"],
+              ["خاصية طالس: تناسبية الأطوال", "39:05"], ["المستقيمات الخاصة في مثلث", "1:00:12"] ] }, { id: "3", soon: true } ] },
         { id: "2am", label: "الثانية متوسط", short: "2م", segments: [
           { id: "1", title: "دروس المقطع الأول", thumb: "math2am.webp", duration: "1:54:06", youtube: "BSnUhiZxO4o",
             topics: ["سلسلة العمليات", "القيم المقربة", "الكسور"],
@@ -1256,7 +1274,7 @@ const mainStage = (t) => STAGES.find((st) => stageLevels(t, st).length);
 const inStage = (st) => shown().filter((t) => mainStage(t) === st);
 const readyCount = (t) => t.years.reduce((a, y) => a + y.segments.filter((s) => !s.soon).length + (y.exams || []).length, 0);
 const accOf = (t) => (SUBJECTS[t.subject] && SUBJECTS[t.subject].c) || "#f2bf3a";
-const totalH = (segs) => Math.floor(segs.reduce((a, g) => a + secs(g.duration), 0) / 3600);
+const totalH = (segs) => Math.floor(segs.reduce((a, g) => a + (secs(g.duration) || 0), 0) / 3600);   /* a premiere's length may still be text */
 const crumbs = (items) => `<nav class="crumbs" aria-label="المسار">${items.map(([l, h], i) =>
   (h ? `<a href="#${h}">${esc(l)}</a>` : `<span>${esc(l)}</span>`) + (i < items.length - 1 ? '<span class="sep">‹</span>' : "")).join("")}</nav>`;
 const miniArch = (t) => `<span class="mini-arch">${t.photo ? `<img src="${t.photo}" alt="">` : `<span class="initials">${esc(short(t)[0])}</span>`}</span>`;
@@ -1333,7 +1351,7 @@ function mlane(t, y, s) {
   return `<article class="mlane"${bg ? ` style="--bgimg:url('${bg}')"` : ""}>
     <a class="mthumb" href="${href}" aria-label="${esc(s.title)}"><img src="${s.thumb}" alt="" loading="lazy">${bib(y, s)}<span class="play-dot">${playIcon}</span></a>
     <div class="mbody">
-      <div><h3>${esc(s.title)}</h3><div class="meta">${esc(y.label)} · ${s.bib ? "نموذج مقترح" : `المقطع ${s.id === "1" ? "الأول" : esc(s.id)}`} · ${esc(s.duration)}</div></div>
+      <div><h3>${esc(s.title)}</h3><div class="meta">${esc(y.label)} · ${s.bib ? "نموذج مقترح" : `المقطع ${ORD[+s.id - 1] || esc(s.id)}`} · ${esc(s.duration)}</div></div>
       <div class="mprog"><span>${done.size ? `أنهيتَ ${done.size} من ${s.lessons.length} محطات` : (s.bib ? "نماذج مقترحة مع الحل المفصّل في فيديو واحد" : `${lessonsWord(s.lessons.length)} على خط واحد`)}</span><span class="flag" aria-hidden="true"></span>
         <div class="meter"><i style="width:${pct}%"></i></div></div>
       <ol class="mstations">${s.lessons.map(([n, tm], i) => `<li class="${done.has(i) ? "done" : ""}${i === next && done.size ? " next" : ""}">
