@@ -967,7 +967,7 @@ const EX = (id, bib, title, youtube, duration, kind, lessons) => ({ id, bib, tit
 const DATA = {
   teachers: [
     { id: "salim", name: "الأستاذ سليم مختارة", subject: "رياضيات", photo: "t_salim.webp", online: "o_salim.webp",
-      anthem: { src: "salim_anthem.mp3", name: "أنشودة «أستاذنا سليم»" },
+      anthem: { src: "salim_anthem.mp3?v=2", name: "أنشودة «أستاذنا سليم»" },
       /* in-person BEM 2027 sessions (from the teacher's poster): [ISO date, label, [[wilaya, school, address, phone, time], …]] */
       tour: { title: "الدورات الحضورية · BEM 2027", sub: "السنة الرابعة متوسط · مع الأستاذ سليم مختارة في ولايتك",
         gift: "هدية لكلّ التلاميذ: مخزن دروس الفصل الأول مجانًا", days: [
@@ -1037,7 +1037,7 @@ const DATA = {
               ["ضرب الأعداد العشرية", "50:33"], ["رتبة مقدار مجموع", "58:55"], ["مراجعة شاملة للفرض الأول", "1:06:10"] ] },
           { id: "2", soon: true }, { id: "3", soon: true } ] } ] },
     { id: "hamiani", name: "الأستاذ حمياني", subject: "فيزياء", photo: "t_hamiani.webp", online: "o_hamiani.webp",
-      anthem: { src: "hamiani_anthem.mp3", name: "أنشودة «أستاذنا حمياني»" },
+      anthem: { src: "hamiani_anthem.mp3?v=2", name: "أنشودة «أستاذنا حمياني»" },
       social: { youtube: "https://www.youtube.com/channel/UCFOxXondQVnfMmgM0E3jpSQ", facebook: "https://www.facebook.com/hamianiphysique",
         instagram: "https://www.instagram.com/hamiani_physique/" },
       support: { mid: [1, 2, 3, 4], sec: [1] },
@@ -1083,7 +1083,7 @@ const DATA = {
           EX("r2", "م2", "مراجعة الفصل الأول: 3 نماذج مقترحة مع الحل", "JHoPW7SfGHA", "45:45", "review"),
           EX("r3", "م3", "نموذج مقترح لاختبار الفصل الأول مع التصحيح المفصّل", "kIB0zbQGRmk", "32:41", "model") ] } ] },
     { id: "ouargli", name: "الأستاذ أسامة الورقلي", subject: "لغة عربية", photo: "t_ouargli.webp", online: "o_ouargli.webp",
-      anthem: { src: "ouargli_anthem.mp3", name: "أنشودة «أستاذنا أسامة»" }, years: [
+      anthem: { src: "ouargli_anthem.mp3?v=2", name: "أنشودة «أستاذنا أسامة»" }, years: [
         { id: "4am", label: "الرابعة متوسط", short: "4م", segments: [
           { id: "1", title: "دروس المقطع الأول", thumb: "arabic4am.webp", duration: "1:54:45", youtube: "UOuUo9WoNZs",
             topics: ["البدل", "عطف النسق", "العدد والمعدود"],
@@ -1140,12 +1140,12 @@ const DATA = {
       ] },
       support: { ad: "ad_faidi.webp", mid: [1, 2, 3, 4], sec: [1] } },
     { id: "sahnoun", name: "الأستاذ جلال سحنون", subject: "لغة فرنسية", photo: "t_sahnoun.webp", online: "o_sahnoun.webp",
-      anthem: { src: "sahnoun_anthem.mp3", name: "أنشودة «أستاذنا جلال»" }, years: [],
+      anthem: { src: "sahnoun_anthem.mp3?v=2", name: "أنشودة «أستاذنا جلال»" }, years: [],
       social: { youtube: "https://www.youtube.com/@prof_sahnoun_djalal", facebook: "https://www.facebook.com/Djalal.SAHNOUN",
         instagram: "https://www.instagram.com/prof_sahnoun_djalal/" },
       support: { mid: [1, 2, 3, 4], sec: [1] } },
     { id: "boualem", name: "الأستاذ هاني بوعلام", subject: "فيزياء", photo: "t_boualem.webp", online: "o_boualem.webp",
-      anthem: { src: "boualem_anthem.mp3", name: "أنشودة «أستاذنا هاني»" }, years: [],
+      anthem: { src: "boualem_anthem.mp3?v=2", name: "أنشودة «أستاذنا هاني»" }, years: [],
       social: { youtube: "https://www.youtube.com/channel/UCK25FKqmB39BqrGv3-k4ETw", facebook: "https://www.facebook.com/profile.php?id=61587949344175",
         instagram: "https://www.instagram.com/hani.boualam/" },
       support: { ad: "ad_boualem.webp", mid: [1, 2, 3, 4], sec: [] } },
@@ -1913,13 +1913,13 @@ document.addEventListener("click", (e) => {
 (() => {
   const btn = document.getElementById("anthemBtn"), stateEl = document.getElementById("anthemState"), ico = document.getElementById("anthemIco");
   /* the platform anthem everywhere, except on the pages of a teacher who has his own song */
-  const MAIN = { src: "nawafid_anthem.mp3?v=2", name: "أنشودة نوافذ" };
+  const MAIN = { src: "nawafid_anthem.mp3?v=3", name: "أنشودة نوافذ" };
   /* a teacher with `anthem: false` has no music at all on his pages: nothing plays and the button is hidden */
   const NONE = { src: "", name: "", none: true };
   const trackFor = () => { const t = DATA.teachers.find((x) => x.id === location.hash.slice(1).split("-")[0]); return t && t.anthem === false ? NONE : t && t.anthem ? t.anthem : MAIN; };
   let track = trackFor();
-  const audio = new Audio(); if (!track.none) audio.src = track.src;
-  audio.preload = "auto"; audio.volume = 1; btn.hidden = !!track.none;
+  /* songs are the heaviest files on the site: fetch one only when it is about to play (preload none) */
+  const audio = new Audio(); audio.preload = "none"; if (!track.none) audio.src = track.src; audio.volume = 1; btn.hidden = !!track.none;
   const nameEl = document.getElementById("anthemName"); nameEl.textContent = track.name;
   const PLAY = '<path d="M8 5v14l11-7z"/>', PAUSE = '<path d="M7 5h4v14H7zm6 0h4v14h-4z"/>';
   const pref = () => { try { return localStorage.getItem("nw-anthem"); } catch { return null; } };
