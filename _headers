@@ -1,0 +1,20 @@
+# Cloudflare Pages: the page and the app worker always fresh; songs and images cached (songs change name with ?v= when replaced)
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/sw.js
+  Cache-Control: no-cache
+/manifest.json
+  Cache-Control: public, max-age=3600
+/*.mp3
+  Cache-Control: public, max-age=604800
+/*.webp
+  Cache-Control: public, max-age=86400
+/*.png
+  Cache-Control: public, max-age=86400
+/*.pdf
+  Cache-Control: public, max-age=86400
+/.well-known/assetlinks.json
+  Content-Type: application/json
+  Access-Control-Allow-Origin: *
